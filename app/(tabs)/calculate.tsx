@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Image, StyleSheet, TextInput, View } from 'react-native';
+import { Button, Image, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
@@ -10,25 +10,29 @@ import { Fonts } from '@/constants/theme';
 export default function TabTwoScreen() {
 
   const createCalcState = () => ({
-    height: '',
-    width: '',
-    angle: '',
+    angleUp: '',
+    angleDown: '',
+    distance: '',
     result: 0
   });
 
   const [calc1, setCalc1] = useState(createCalcState());
   const [calc2, setCalc2] = useState(createCalcState());
   const [calc3, setCalc3] = useState(createCalcState());
-  const [calc4, setCalc4] = useState(createCalcState());
 
   const calculate = (calc: any, setCalc: any) => {
-    const h = parseFloat(calc.height) || 0;
-    const w = parseFloat(calc.width) || 0;
-    const a = parseFloat(calc.angle) || 0;
-
+    const aU = parseFloat(calc.angleUp) || 0;
+    const aD = parseFloat(calc.angleDown) || 0;
+    const d = parseFloat(calc.distance) || 0;
+  
+    // Convert degrees to radians
+    const toRad = (deg: number) => deg * (Math.PI / 180);
+  
+    const result = (Math.tan(toRad(aU)) + Math.tan(toRad(aD))) * d;
+  
     setCalc({
       ...calc,
-      result: h + w + a
+      result
     });
   };
 
@@ -40,26 +44,26 @@ export default function TabTwoScreen() {
     <View style={styles.calcContainer}>
       <TextInput
         style={styles.input}
-        placeholder="Height"
+        placeholder="Angle Up (deg)"
         keyboardType="numeric"
-        value={calc.height}
-        onChangeText={(text) => setCalc({ ...calc, height: text })}
+        value={calc.angleUp}
+        onChangeText={(text) => setCalc({ ...calc, angleUp: text })}
       />
 
       <TextInput
         style={styles.input}
-        placeholder="Width"
+        placeholder="Angle Down (deg)"
         keyboardType="numeric"
-        value={calc.width}
-        onChangeText={(text) => setCalc({ ...calc, width: text })}
+        value={calc.angleDown}
+        onChangeText={(text) => setCalc({ ...calc, angleDown: text })}
       />
 
       <TextInput
         style={styles.input}
-        placeholder="Angle"
+        placeholder="Distance"
         keyboardType="numeric"
-        value={calc.angle}
-        onChangeText={(text) => setCalc({ ...calc, angle: text })}
+        value={calc.distance}
+        onChangeText={(text) => setCalc({ ...calc, distance: text })}
       />
 
       <Button title="Calculate" onPress={() => calculate(calc, setCalc)} />
@@ -72,7 +76,7 @@ export default function TabTwoScreen() {
 
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
+      headerBackgroundColor={{ light: '#215208', dark: '#215208' }}
       headerImage={
         <Image 
           source={require('@/assets/images/trees.png')}
@@ -87,21 +91,20 @@ export default function TabTwoScreen() {
           Tree height calculator
         </ThemedText>
       </ThemedView>
+      <Text style={styles.subtext}>
+          Note: The unit of the inputted distance is the unit of the distance that will be calculated
+        </Text>
 
-      <Collapsible title="Lever method">
+      <Collapsible title="Racket method">
         {renderCalculator(calc1, setCalc1)}
       </Collapsible>
 
-      <Collapsible title="Mirror reflection method">
+      <Collapsible title="Water bottle angle method">
         {renderCalculator(calc2, setCalc2)}
       </Collapsible>
 
-      <Collapsible title="Water bottle angle method">
+      <Collapsible title="Phone angle method">
         {renderCalculator(calc3, setCalc3)}
-      </Collapsible>
-
-      <Collapsible title="Graph paper method">
-        {renderCalculator(calc4, setCalc4)}
       </Collapsible>
 
     </ParallaxScrollView>
@@ -139,9 +142,13 @@ const styles = StyleSheet.create({
   },
 
   reactLogo: {
-    height: 178,
-    width: 400,
-    bottom: 0,
-    position: 'absolute',
+    height: 250,
+    width: 500,
+    marginTop: 50,
+    alignSelf: 'center'
+  },
+
+  subtext: {
+    color: 'black',
   },
 });

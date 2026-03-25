@@ -24,10 +24,9 @@ export default function HomeScreen() {
         <ThemedText>Try our clinometer calculator! Click the calculator tab to begin.</ThemedText>
         <ThemedText type="subtitle">How it works</ThemedText>
         <ThemedText>This app can calculate tree height using various clinometer designs. It currently supports the following designs: </ThemedText>
-        <ThemedText type="defaultSemiBold">• Lever method</ThemedText>
-        <ThemedText type="defaultSemiBold">• Mirror reflection method</ThemedText>
+        <ThemedText type="defaultSemiBold">• Racket method</ThemedText>
         <ThemedText type="defaultSemiBold">• Water bottle angle method</ThemedText>
-        <ThemedText type="defaultSemiBold">• Graph paper method</ThemedText>
+        <ThemedText type="defaultSemiBold">• Phone angle method</ThemedText>
       </ThemedView>
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">Designers</ThemedText>
@@ -53,9 +52,9 @@ const styles = StyleSheet.create({
     fontSize: 30,
   },
   reactLogo: {
-    height: 178,
-    width: 400,
-    bottom: 0,
-    position: 'absolute',
+    height: 250,
+    width: 500,
+    marginTop: 50,
+    alignSelf: 'center'
   },
 });
